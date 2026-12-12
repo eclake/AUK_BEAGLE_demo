@@ -1,0 +1,24 @@
+# The possible units that can be used are: Jy, milliJy, microJy, nanoJy 
+# Alternatively one can pass a conversion factor to convert the fluxes in the 
+# catalogue into [erg s^-1 cm^-2 Hz^-1], e.g. 
+# flux:conversion:<conversion factor> 
+units:nanoJy 
+ 
+# Column in the photometric catalogue containinig the object IDs 
+object_ID:colName:ID 
+
+
+name:F090W_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F090W    fluxErr:colName:NRC_F090W_err 
+#name:F115W_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F115W    fluxErr:colName:NRC_F115W_err 
+name:F150W_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F150W    fluxErr:colName:NRC_F150W_err 
+#name:F182M_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F182M    fluxErr:colName:NRC_F182M_err 
+name:F200W_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F200W    fluxErr:colName:NRC_F200W_err 
+#name:F210M_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F210M    fluxErr:colName:NRC_F210M_err 
+name:F277W_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F277W    fluxErr:colName:NRC_F277W_err 
+#name:F335M_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F335M    fluxErr:colName:NRC_F335M_err 
+name:F356W_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F356W    fluxErr:colName:NRC_F356W_err 
+#name:F410M_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F410M    fluxErr:colName:NRC_F410M_err 
+#name:F430M_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F430M    fluxErr:colName:NRC_F430M_err 
+name:F444W_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F444W    fluxErr:colName:NRC_F444W_err 
+#name:F460M_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F460M    fluxErr:colName:NRC_F460M_err 
+#name:F480M_NRC_and_OTE_ModAB_mean  min_rel_err:0.05    flux:colName:NRC_F480M    fluxErr:colName:NRC_F480M_err 

@@ -1,0 +1,23 @@
+object_ID:colName:ID
+
+wl:2424.   wl_range:[2416.,2434.]    continuum_left:[2340., 2390.]   continuum_right:[2429., 2465.]    print:T  min_rel_err:0.05    label:Ne_IV_2422    lum:colName:Ne4_2422_flux    lumErr:colName:Ne4_2422_flux_err
+
+wl:3727.   wl_range:[3710.,3737.]    continuum_left:[3655., 3713.]   continuum_right:[3990., 4060.]    print:T  min_rel_err:0.05   label:O_II_SUM_3727    lum:colName:O2_3727_flux    lumErr:colName:O2_3727_flux_err
+
+#wl:3889.   wl_range:[3881.,3895.]    continuum_left:[3655., 3713.]   continuum_right:[3992., 4055.]    print:T  min_rel_err:0.05   label:H1_3889    lum:colName:H1_3890_flux    lumErr:colName:H1_3890_flux_err
+
+wl:4102.   wl_range:[4095.,4110.]    continuum_left:[4005., 4060.]   continuum_right:[4120., 4274.]    print:T  min_rel_err:0.05    label:HD_4103    lum:colName:HBaD_4102_flux    lumErr:colName:HBaD_4102_flux_err
+
+wl:4342.   wl_range:[4334.,4346.]    continuum_left:[4130., 4270.]   continuum_right:[4380., 4480.]    print:T  min_rel_err:0.05    label:HG_4342    lum:colName:HBaG_4340_flux    lumErr:colName:HBaG_4340_flux_err
+
+wl:4363.   wl_range:[4355.,4373.]    continuum_left:[4130., 4270.]   continuum_right:[4380., 4480.]    print:T  min_rel_err:0.05    label:O_III_4364    lum:colName:O3_4363_flux    lumErr:colName:O3_4363_flux_err
+
+wl:4861.   wl_range:[4855.,4870.]    continuum_left:[4755., 4835.]   continuum_right:[5035., 5135.]    print:T  min_rel_err:0.05    label:HBaB_4863    lum:colName:HBaB_4861_flux    lumErr:colName:HBaB_4861_flux_err
+
+wl:4959.   wl_range:[4952.,4968.]    continuum_left:[4755., 4835.]   continuum_right:[5035., 5135.]    print:T  min_rel_err:0.05    label:O_III_4960    lum:colName:O3_4959_flux    lumErr:colName:O3_4959_flux_err
+
+wl:5007.   wl_range:[4998.,5016.]    continuum_left:[4755., 4835.]   continuum_right:[5035., 5135.]    print:T  min_rel_err:0.05    label:O_III_5008    lum:colName:O3_5007_flux    lumErr:colName:O3_5007_flux_err
+
+#wl:5875.   wl_range:[5868.,5882.]    continuum_left:[5766., 5879.]   continuum_right:[5914., 6030.]    print:T min_rel_err:0.05    label:He_I_5876    lum:colName:He1_5875_flux    lumErr:colName:He1_5875_flux_err
+
+

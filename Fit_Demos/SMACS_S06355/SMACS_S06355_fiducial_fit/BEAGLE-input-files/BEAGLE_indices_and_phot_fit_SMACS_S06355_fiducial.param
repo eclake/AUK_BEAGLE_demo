@@ -1,0 +1,152 @@
+[main]
+# =============================================================================
+# (ﾉ◕ ヮ◕)ﾉ*:･ﾟ✧  WELCOME TO THE SMACS S06355 PARAMETER FILE!  ✧ﾟ･:*(◕ ヮ◕ヽ)
+# **************** AGN UK BEAGLE Workshop | 15th December 2026 ****************
+# =============================================================================
+
+# Here you will find different settings, priors, and other items that guide BEAGLE(-AGN)
+# as to what templates to use, parameters to fit, and so on. Each section has a bit of
+# guiding text to help along the way. This particular parameter file is for the 
+# fiducial BEAGLE fit to SMACS S06355. Tip: do not insert 'shifts' here, as they 
+# inhibit readibility for BEAGLE.
+
+# Verbose mode: 0 ---> no info
+#               1 ----> print only errors
+#               2 ---> print errors and warnings
+#               3 ----> print errors, warnings and info 
+VERBOSE = 1
+DEBUG MODE = T
+
+# Seed for the random number generator
+SEED = 994189
+
+#****************************************************************
+#******************** COSMOLOGICAL PARAMETERS *******************
+#****************************************************************
+
+# (If left blank, default parameter values will be used.)
+
+HUBBLE_0 = 
+
+OMEGA_MATTER =
+
+OMEGA_LAMBDA =
+
+#****************************************************************
+#******************** TEMPLATES  ********************************
+#****************************************************************
+
+# Guide BEAGLE(-AGN) to nebular templates
+TEMPLATES NEBULAR = $BEAGLE_TEMPLATES/ineb_June16_C100/cb2016_n2_mup100_N015_O01_deplO70_C100_June16
+
+# A sort of emission line map for BEAGLE(-AGN)
+EMISSION LINES CONFIGURATION = $BEAGLE_TEMPLATES/ineb_June16_C100/sensible_labels_wavelengths_orderchange.dat
+
+# Guide BEAGLE(-AGN) to the AGN templates
+TEMPLATES AGN = $BEAGLE_TEMPLATES/agn_nlr_May2020/nlr_fits_May2020_list.dat
+
+#****************************************************************
+#******************* PHOTOMETRY *********************************
+#****************************************************************
+
+FILTERS THROUGHPUTS = $BEAGLE_DATA/JADES_UVJ.FILTER.fits 
+
+FILTERS CONFIGURATION = $BEAGLE_DATA/filters_config.dat
+
+# Data table for SMACS S06355 (photometric fluxes and emission lines)
+PHOTOMETRIC CATALOGUE = $BEAGLE_DATA/SMACS_S06355_indices_and_phot_data.fits
+
+#****************************************************************
+#******************* SPECTROSCOPIC INFO *************************
+#****************************************************************
+
+SPECTRAL INDICES CONFIGURATION = $BEAGLE_PARAM_DIR/emission_config.dat
+
+# Data table for SMACS S06355 (photometric fluxes and emission lines)
+SPECTRAL INDICES CATALOGUE = $BEAGLE_DATA/SMACS_S06355_indices_and_phot_data.fits
+
+# This PRIORS CATALOGUE draws from the same data file as referenced above, and includes the redshift needed later.
+PRIORS CATALOGUE = $BEAGLE_DATA/SMACS_S06355_indices_and_phot_data.fits
+
+#****************************************************************
+#******************** IGM ABSORPTION ****************************
+#****************************************************************
+
+IGM ABSORPTION = Inoue # choosing the Inoue+14 IGM absorption/attenuation model
+
+# **************************************************
+# ************ STAR FORMATION HISTORY **************
+# **************************************************
+
+SF_PARAMETER  = name:sfh_type                 type:fixed  char_value:delayed
+SF_PARAMETER  = name:tau                      type:fitted  order_priority:1  prior:distribution:uniform  prior:range:[8.,10.5] # In log(tau/yr)
+SF_PARAMETER  = name:metallicity              type:fitted  order_priority:1  prior:distribution:uniform  prior:range:[-2.2,0.24] # in log(Z/Z_sun)
+SF_PARAMETER  = name:mass                     type:fitted  order_priority:0  prior:distribution:uniform  prior:range:[5.,12.] # In log(M/M_sun)
+SF_PARAMETER  = name:max_stellar_age          type:fitted  order_priority:0  prior:distribution:uniform  prior:range:[7.,10.] # In log(t/yr)
+
+# Using dirac prior on the Z_INPUT from the PRIORS CATALOGUE keyword
+PARAMETER  = name:redshift                   type:fitted         prior:distribution:dirac      prior:colName:Z_INPUT
+
+# make sure we don't fit things older than the age of the Universe!  
+PARAMETER  = name:formation_redshift         type:fixed          value:20.
+
+# **************************************************
+# ************** OTHER SF PARAMETERS **************
+# **************************************************
+
+# In log(M_sun/yr)
+SF_PARAMETER  = name:sfr  type:fitted  order_priority:1   prior:distribution:gaussian  prior:mean:0.0 prior:sigma:2.0 prior:range:[-4.,4.]
+
+# in log(yr)
+SF_PARAMETER = name:current_sfr_timescale  type:fixed  value:7. # the default current SFR timescale is 10 Myr
+
+# **************************************************
+# ************** NEBULAR PARAMS ********************
+# **************************************************
+
+PARAMETER  = name:nebular_logU  type:fitted   order_priority:0   prior:distribution:gaussian   prior:mean:-2.5   prior:sigma:0.75   prior:range:[-4.,-1.] # HII region ionising parameter
+PARAMETER  = name:nebular_xi    type:fixed    value:0.3 # dust-to-metal mass ratio of the HII regions
+PARAMETER  = name:nebular_Z     type:dependent # HII region metallicity
+
+#****************************************************************
+# ******************* DUST ATTENUATION **************************
+#****************************************************************
+
+PARAMETER  = name:attenuation_type           type:fixed          char_value:CF00 # Choosing the Charlot & Fall (2000) two-component model
+PARAMETER  = name:tauV_eff                   type:fitted         order_priority:0  prior:distribution:exponential  prior:range:[0.,4.] # V-band attenuation optical depth
+PARAMETER  = name:mu                         type:fixed          value:0.4 # fraction of tauV_eff that arises from diffuse ISM
+
+# **************************************************
+# **************  AGN PARAMETERS  ******************
+# **************************************************
+
+PARAMETER = name:agn_lacc type:fitted prior:distribution:uniform prior:range:[43,48] # AGN accretion disk luminosity, log(L/ergs-1)
+PARAMETER = name:agn_logU type:fitted prior:distribution:uniform prior:range:[-4,-1] # NLR ionisation parameter
+PARAMETER = name:agn_xi type:fixed value:0.3 # NLR dust-to-metal mass ratio
+PARAMETER = name:agn_Z type:fitted prior:distribution:uniform prior:range:[-2,0.3] # NLR metallicity, log(Z/Z_sun)
+
+#****************************************************************
+# ******************* PRINTED OUTPUT  *****************************
+#****************************************************************
+
+# Input your own results directory here. Tip: if something goes wrong upon a fit
+# attempt, be sure to delete all zero-size .fits.gz files, .lock files, and the 
+# BEAGLE-input-files in your results directory before another attempt. 
+RESULTS DIRECTORY = $BEAGLE_RESULTS/your_results_directory
+
+# Settings for saving the results files with
+PRINT PHOTOMETRY = T
+PRINT SPECTRUM = T
+PRINT SPECTRAL INDICES = T
+PRINT SF AND ChE HISTORIES = F
+
+#****************************************************************
+# ******************* SAMPLER FILE  *****************************
+#****************************************************************
+
+# This param file defines sampling/MultiNest parameters
+# Note: this file should include NEST RESUME = T, so 
+# the fit can be resumed if it stopped part way through.
+PDF SAMPLER FILE = $BEAGLE_PARAM_DIR/MCMC_example2.param
+
+
