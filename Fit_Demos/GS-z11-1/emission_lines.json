@@ -1,0 +1,37 @@
+{
+
+"HLyA":{
+  "wl": 1216.0, 
+  "label": "$\\textnormal{Ly}\\alpha$" 
+},
+
+"He2_1640":{
+ "wl": 1640.0,
+ "label": "$\\textnormal{He}\\,\\textsc{ii}$"
+},
+
+"C3_1907":{
+ "wl": 1907.0,
+ "label": "$\\textnormal{C}\\,\\textsc{iii}]$"
+},
+
+
+"_1549":{
+	 "wl": 1549.0,
+	 "label": "$\\textnormal{C}\\,\\textsc{iv}]$"
+},
+
+
+"O2_3728":{
+	
+        "wl":3728.0, 	
+	"label": "$[\\textnormal{O}\\textsc{ii}]$"
+},
+
+"HBaG_4340":{
+		"label":  "$\\textnormal{H}\\gamma$",
+                "wl":4340.0
+}
+
+
+}
