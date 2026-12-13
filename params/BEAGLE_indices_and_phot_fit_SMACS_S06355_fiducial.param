@@ -40,7 +40,7 @@ OMEGA_LAMBDA =
 TEMPLATES NEBULAR = $BEAGLE_TEMPLATES/ineb_June16_C100/cb2016_n2_mup100_N015_O01_deplO70_C100_June16
 
 # A sort of emission line map for BEAGLE(-AGN)
-EMISSION LINES CONFIGURATION = $BEAGLE_TEMPLATES/ineb_June16_C100/sensible_labels_wavelengths_orderchange.dat
+EMISSION LINES CONFIGURATION = $BEAGLE_PARAM_DIR/sensible_labels_wavelengths_orderchange.dat
 
 # Guide BEAGLE(-AGN) to the AGN templates
 TEMPLATES AGN = $BEAGLE_TEMPLATES/agn_nlr_May2020/nlr_fits_May2020_list.dat
@@ -51,7 +51,7 @@ TEMPLATES AGN = $BEAGLE_TEMPLATES/agn_nlr_May2020/nlr_fits_May2020_list.dat
 
 FILTERS THROUGHPUTS = $BEAGLE_DATA/JADES_UVJ.FILTER.fits 
 
-FILTERS CONFIGURATION = $BEAGLE_DATA/filters_config.dat
+FILTERS CONFIGURATION = $BEAGLE_PARAM_DIR/filters_config.dat
 
 # Data table for SMACS S06355 (photometric fluxes and emission lines)
 PHOTOMETRIC CATALOGUE = $BEAGLE_DATA/SMACS_S06355_indices_and_phot_data.fits

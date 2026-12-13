@@ -1,0 +1,6 @@
+.DS_Store
+
+# Templates are downloaded by templates/get_templates.sh, not stored in git
+templates/*
+!templates/README.md
+!templates/get_templates.sh

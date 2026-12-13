@@ -11,7 +11,7 @@ BURN IN = 0.2
 
 # Maximum number of iterations of the chain. The pdf sampling will stop if it has reached converegnce *or*
 # if it has reached the maximum number of iterations
-MAX ITER = 10000
+MAX ITER = 30000
 
 # Number of walkers to be used in the affine-invariant algorithm
 NUMBER OF WALKERS = 150
@@ -83,12 +83,12 @@ MULTI-MODAL = T
 CONSTANT EFFICIENCY = F
 
 # Evidence tolerance factor (default = 0.5)
-EVIDENCE TOLERANCE = 0.5
+EVIDENCE TOLERANCE = 0.10
 
 # Enlargment factor. It determines the sampling efficiency. 
 # 0.8 and 0.3 are recommended for parameter estimation & evidence evaluation respectively.
 # (default = 0.8)
-ENLARGMENT FACTOR = 0.8
+ENLARGMENT FACTOR = 0.3
 
 # Maximum (expected) number of modes (default = 10)
 NUMBER OF MODES = 10
@@ -100,7 +100,7 @@ NUMBER OF MODES = 10
 NUMBER OF CLUSTERING = 3
 
 # Resume from previous run (default = F)
-NEST RESUME = F #T
+NEST RESUME = T #F
 
 # Output information on the sampling process?
 VERBOSE = T
@@ -110,7 +110,7 @@ VERBOSE = T
 # parameter determines the minimum relative probability of the PDF samples that
 # are printed to the output file, i.e. only sample with p_i >= <MIN RELATIVE
 # PROBABILITY> * max(p) will be included in the output file
-MIN RELATIVE PROBABILITY = 1.E-03
+MIN RELATIVE PROBABILITY = 1.E-04
 
 #****************************************************************
 # ******************* End MultiNest parameters  *****************
