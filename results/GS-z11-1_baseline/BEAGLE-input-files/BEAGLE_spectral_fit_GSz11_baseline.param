@@ -192,7 +192,7 @@ PARAMETER  = name:mu                type:fixed    value:0.4 # fraction of tauV_e
 # Input your own results directory here. Tip: if something goes wrong upon a fit
 # attempt, be sure to delete all zero-size .fits.gz files, .lock files, and the 
 # BEAGLE-input-files in your results directory before another attempt. 
-RESULTS DIRECTORY = $BEAGLE_RESULTS/your_own_directory/
+RESULTS DIRECTORY = $BEAGLE_RESULTS/GS-z11-1_baseline/
 
 
 # Settings for saving the results files with

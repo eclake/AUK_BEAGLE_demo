@@ -1,0 +1,71 @@
+[
+  {
+    "name": "POSTERIOR PDF"
+  },
+  {
+    "name": "GALAXY PROPERTIES",
+    "columns": [
+      "M_star",
+      "M_tot",
+      "mass_w_age",
+      "lumin_w_age",
+      "mass_w_Z",
+      "L_UV",
+      "N_ion",
+      "xi_ion",
+      "xi_ion_unatt"
+    ]
+  },
+  {
+    "name": "STAR FORMATION",
+    "columns": [
+      "SFR",
+      "sSFR",
+      "SFR_10",
+      "SFR_100"
+    ]
+  },
+  {
+    "name": "DUST ATTENUATION",
+    "columns": [
+      "tauV_eff",
+      "A_1500",
+      "A_V"
+    ]
+  },
+  {
+    "name": "HII EMISSION",
+    "columns": [
+      "logU",
+      "Z_ISM",
+      "xi_d",
+      "logOH",
+      "HLyA_1216_flux",
+      "C4_1548_flux",
+      "C4_1551_flux",
+      "C3_1907_flux",
+      "C3_1910_flux",
+      "O2_3726_flux",
+      "O2_3729_flux",
+      "Ne3_3869_flux"
+    ]
+  },
+  {
+    "name": "AGN EMISSION",
+    "columns": [
+      "logU_AGN",
+      "Z_AGN",
+      "xi_d_AGN",
+      "logOH_AGN",
+      "lacc_AGN",
+      "HLyA_1216_flux",
+      "C4_1548_flux",
+      "C4_1551_flux",
+      "C3_1907_flux",
+      "C3_1910_flux",
+      "O2_3726_flux",
+      "O2_3729_flux",
+      "Ne3_3869_flux"
+    ]
+  }
+]

@@ -191,7 +191,7 @@ PARAMETER = name:agn_xi type:fitted prior:distribution:uniform prior:range:[0.1,
 # Input your own results directory here. Tip: if something goes wrong upon a fit
 # attempt, be sure to delete all zero-size .fits.gz files, .lock files, and the 
 # BEAGLE-input-files in your results directory before another attempt. 
-RESULTS DIRECTORY = $BEAGLE_RESULTS/GS-z11-1_AGN_to_resume/
+RESULTS DIRECTORY = $BEAGLE_RESULTS/GS-z11-1_AGN/
 
 
 # Settings for saving the results files with
