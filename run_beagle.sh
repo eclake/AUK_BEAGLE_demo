@@ -42,7 +42,15 @@ echo "  Param file : $1"
 echo "  Results    : see RESULTS DIRECTORY in the param file"
 echo ""
 
+# --user runs the container as you (not root), so the files it writes belong to you
+# (on Linux/WSL they would otherwise be owned by root). SUDO_UID covers "sudo bash ...".
+# HOME=/tmp gives that user a writable home folder (matplotlib/LaTeX caches).
+# GCOV_PREFIX: the image's BEAGLE is built with --coverage; this sends its coverage
+# files to /tmp instead of the root-owned /src (avoids ~240 "profiling: Cannot open" lines).
 docker run --rm \
+  --user "${SUDO_UID:-$(id -u)}:${SUDO_GID:-$(id -g)}" \
+  -e HOME=/tmp \
+  -e GCOV_PREFIX=/tmp/gcov \
   -v "${WORKDIR}:/BEAGLE_virtual_workdir" \
   --env-file "${WORKDIR}/env.list" \
   "${IMAGE}" \

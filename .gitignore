@@ -7,3 +7,5 @@ templates/*
 
 # BEAGLE output files (too large for GitHub)
 *.fits.gz
+*.part
+results/downloaded/

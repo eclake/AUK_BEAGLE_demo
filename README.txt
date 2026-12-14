@@ -20,20 +20,34 @@ This whole directory is a BEAGLE "workdir": BEAGLE runs inside Docker, and this 
      time while Docker downloads the BEAGLE image)
 (4) Post-process the results with pyp-beagle (plots + summary catalogue, about 1 minute):
 
-    bash run_pyp_beagle.sh -r results/GS-z11-1_AGN \
-        --plot-marginal --plot-triangle \
-        --json-triangle /BEAGLE_virtual_workdir/params/params_names.json \
-        --show-line-labels \
-        --json-line-labels /BEAGLE_virtual_workdir/params/emission_lines.json \
-        --wl-range 1.0 5.3 \
-        --compute-summary \
-        --json-summary /BEAGLE_virtual_workdir/params/summary_config_AGN.json
+    bash make_plots.sh AGN
+
+    (make_plots.sh is a shortcut for this full command:
+     bash run_pyp_beagle.sh -r results/GS-z11-1_AGN --plot-marginal --plot-triangle --json-triangle /BEAGLE_virtual_workdir/params/params_names.json --show-line-labels --json-line-labels /BEAGLE_virtual_workdir/params/emission_lines.json --wl-range 1.0 5.3 --compute-summary --json-summary /BEAGLE_virtual_workdir/params/summary_config_AGN.json )
 
     The plots appear in results/GS-z11-1_AGN/pyp-beagle/plot and the summary catalogue in
     results/GS-z11-1_AGN/pyp-beagle/data. Compare them with ours in results/GS-z11-1_AGN/pyp-beagle_reference.
     (bash run_pyp_beagle.sh --help lists all options)
-(5) To compare with the fit without AGN, repeat (3) and (4) with 'baseline' in place of 'AGN' (in the param file,
-    results directory and summary_config file names). This resume takes about 9 minutes.
+(5) Afterwards, or if you have time: to compare with the fit without AGN, run
+
+    bash run_beagle.sh params/BEAGLE_spectral_fit_GSz11_baseline.param
+    bash make_plots.sh baseline
+
+    This resume takes about 9 minutes. Start it only after (3) has finished: each BEAGLE run needs up to ~7.5 GB of memory, so two at once
+    will not fit in Docker's memory limit.
+
+Want to look at the finished results while BEAGLE runs, or skip running BEAGLE altogether?
+Download the results files of both fits (~600 MB in total) - safe to run while BEAGLE is running:
+
+    bash results/get_results.sh            (or: bash results/get_results.sh AGN / baseline)
+
+They go into results/downloaded/GS-z11-1_AGN and results/downloaded/GS-z11-1_baseline (never into
+the folders BEAGLE writes to). To plot them: bash make_plots.sh AGN downloaded  (or: baseline downloaded).
+If you are not running BEAGLE, you can skip steps (2) and (3).
+PyP-BEAGLE needs ~1 GB of memory on top of BEAGLE's: with less than 10 GB for Docker, wait for
+BEAGLE to finish before running it. Without Docker, download the files directly:
+    AGN fit:          https://drive.google.com/file/d/1VbwH6n13zjOJdGLYI1PUdkZMoUHOQBKw/view?usp=sharing
+    fit without AGN:  https://drive.google.com/file/d/1PzXWSlxe0YdN_I3g_EDXUEAZ37l00g5u/view?usp=sharing
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -53,6 +67,10 @@ results/GS-z11-1_AGN: this is the BEAGLE results directory for the fit to object
 
 results/GS-z11-1_baseline: the same, for the baseline fit to GS-z11-1 without the AGN component (output results file ~260 MB). It is written by params/BEAGLE_spectral_fit_GSz11_baseline.param.
 
+make_plots.sh: makes the pyp-beagle plots and summary catalogue for one fit ('bash make_plots.sh AGN', 'baseline', or with 'downloaded' for the files from results/get_results.sh). It runs run_pyp_beagle.sh with the full set of options; open it to see the command.
+
+results/get_results.sh: downloads the finished results files ('*_BEAGLE.fits.gz') of the two GS-z11-1 fits from Google Drive into results/downloaded/, with a copy of each fit's 'BEAGLE-input-files' so pyp-beagle can be run on them. It checks the files, resumes interrupted downloads and skips files already downloaded.
+
 results/SMACS_S06355_fiducial_fit: this is an example BEAGLE results directory, specifically for the baseline fit to object SMACS S06355 (Silcock+25) which comprises basic BEAGLE settings. It includes the input files for the fit in a dedicated directory, 'BEAGLE-input-files', the MultiNest files from the nested sampling process, '*MN*', and the post-processing files (including triangle and marginal plots) in the 'pyp-beagle' directory. The output results file, '*_BEAGLE.fits.gz', is not included because it is too large for GitHub.
 
 dust/attenuation: this directory contains the dust attenuation curves BEAGLE reads if you change 'attenuation_type' in the parameter file to Calzetti ('CALZETTI_AJ97') or to MW, LMC or SMC ('MW_LMC_SMC_curves.txt'). The demo fits use the Charlot & Fall (2000) model (CF00), which does not need these files.
@@ -69,7 +87,7 @@ params/emission_lines.json: this contains a collection of emission lines to be o
 
 params/params_names.json: this contains a collection of parameters to be included in the triangle plot that pyp-beagle makes upon post-processing the BEAGLE fit results. One can find the parameters to choose from in the POSTERIOR PDF extension of the BEAGLE results fits.gz file.
 
-params/summary_config_AGN.json and params/summary_config_baseline.json: these list the extensions and columns of the BEAGLE results fits.gz file that pyp-beagle summarises (mean, median, maximum-a-posteriori value and 68% credible interval) in the summary catalogue. Every extension listed must exist in the results file, which is why the baseline fit (no 'AGN EMISSION' extension) has its own file.
+params/summary_config_AGN.json and params/summary_config_baseline.json: these list the extensions and columns of the BEAGLE results fits.gz file that pyp-beagle summarises (mean, median, maximum-a-posteriori value and 68% credible interval) in the summary catalogue. Every extension listed must exist in the results file, which is why the baseline fit (no 'AGN EMISSION' extension) has its own file. Do not list the same column name in two extensions (e.g. a line flux in both 'HII EMISSION' and 'AGN EMISSION'): pyp-beagle 0.10.23 then silently writes the same, wrong, values into both. That is why the AGN file summarises line fluxes in 'HII EMISSION' only.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -82,3 +100,5 @@ Top Tips:
 (3) BEAGLE compares the parameter file, and the files it points to, with the copies in the results directory's 'BEAGLE-input-files', and stops with an error if they differ in any way (even a comment). So if you edit a parameter file, change RESULTS DIRECTORY to a new directory too. Always run the parameter files in params/, not the copies inside 'BEAGLE-input-files' (those in results/SMACS_S06355_fiducial_fit have out-of-date paths).
 
 (4) The '*_BEAGLE.fits.gz' results files are ignored by git (see .gitignore), so they will not get in the way of a git pull.
+
+(5) Windows/Linux: do not run the scripts with sudo (if Docker only works with sudo, run 'sudo usermod -aG docker $USER' and log out and back in). The scripts run Docker as you, so the files it writes belong to you. If an earlier run left files you can only delete with sudo, fix them once from inside this folder: sudo chown -R $(id -u):$(id -g) .

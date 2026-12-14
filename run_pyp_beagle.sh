@@ -7,7 +7,7 @@
 #   bash run_pyp_beagle.sh <pyp_beagle arguments>
 #
 # Paths are relative to this folder, e.g.:
-#   bash run_pyp_beagle.sh -r results/my_run -p params/BEAGLE_spectral_fit_GSz11_baseline.param --plot-marginal
+#   bash run_pyp_beagle.sh -r results/GS-z11-1_AGN --plot-marginal
 #   bash run_pyp_beagle.sh --help
 
 WORKDIR="$(cd "$(dirname "$0")" && pwd)"
@@ -19,7 +19,7 @@ if [ -z "$1" ]; then
     echo "Usage: bash run_pyp_beagle.sh <pyp_beagle arguments>"
     echo ""
     echo "  Paths are relative to ${WORKDIR}, e.g.:"
-    echo "  bash run_pyp_beagle.sh -r results/my_run -p params/BEAGLE_spectral_fit_GSz11_baseline.param --plot-marginal"
+    echo "  bash run_pyp_beagle.sh -r results/GS-z11-1_AGN --plot-marginal"
     echo "  bash run_pyp_beagle.sh --help"
     exit 1
 fi
@@ -35,7 +35,12 @@ fi
 
 # -w makes this folder the current directory inside the container, so the
 # relative paths you pass (results/..., params/...) resolve against it.
+# --user runs the container as you (not root), so the files it writes belong to you
+# (on Linux/WSL they would otherwise be owned by root). SUDO_UID covers "sudo bash ...".
+# HOME=/tmp gives that user a writable home folder (matplotlib/LaTeX caches).
 docker run --rm \
+  --user "${SUDO_UID:-$(id -u)}:${SUDO_GID:-$(id -g)}" \
+  -e HOME=/tmp \
   -v "${WORKDIR}:/BEAGLE_virtual_workdir" \
   -w /BEAGLE_virtual_workdir \
   --env-file "${WORKDIR}/env.list" \

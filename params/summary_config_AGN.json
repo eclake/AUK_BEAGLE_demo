@@ -57,15 +57,7 @@
       "Z_AGN",
       "xi_d_AGN",
       "logOH_AGN",
-      "lacc_AGN",
-      "HLyA_1216_flux",
-      "C4_1548_flux",
-      "C4_1551_flux",
-      "C3_1907_flux",
-      "C3_1910_flux",
-      "O2_3726_flux",
-      "O2_3729_flux",
-      "Ne3_3869_flux"
+      "lacc_AGN"
     ]
   }
 ]

@@ -34,7 +34,7 @@ if ! command -v curl >/dev/null || ! command -v unzip >/dev/null; then
         exit 1
     fi
     echo "curl/unzip not found: running the download inside the BEAGLE Docker image instead."
-    exec docker run --rm --user "$(id -u):$(id -g)" \
+    exec docker run --rm --user "${SUDO_UID:-$(id -u)}:${SUDO_GID:-$(id -g)}" -e HOME=/tmp \
         -v "$(pwd)":/templates -w /templates "$IMAGE" bash get_templates.sh
 fi
 
