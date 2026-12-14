@@ -4,6 +4,14 @@ Overview: This readme details general descriptions and guidance for navigating t
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+START HERE: AUK_BEAGLE_workshop_guide.pdf (in this folder) is the step-by-step guide to the workshop.
+It helps you choose a track to suit your computer, explains what to install and download BEFORE the day
+(Docker, the BEAGLE image, the templates), and takes you through the hands-on session. Follow the guide;
+this README describes the files and repeats the commands in plain text, so you can copy them from here
+if pasting from the PDF fails.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 Author: M. S. Silcock and Claude (on behalf of Emma Curtis-Lake)
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
